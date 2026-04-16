@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jurmala Beach Hotel | Riga, Latvia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP and ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+  <!-- Hero Section -->
+  <div class="bg-white relative">
+    <header class="absolute inset-x-0 top-0 z-50">
+      <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
+        <div class="flex lg:flex-1">
+          <a href="#" class="-m-1.5 p-1.5">
+            <span class="sr-only">Jurmala Beach Hotel</span>
+            <span class="text-2xl font-semibold text-amber-700 tracking-wide">Jurmala Beach Hotel</span>
+          </a>
+        </div>
+        <div class="flex lg:hidden">
+          <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-amber-700">
+            <span class="sr-only">Open main menu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+              <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="hidden lg:flex lg:gap-x-12">
+          <a href="#rooms" class="text-sm/6 font-semibold text-gray-900 hover:text-amber-600 transition">Rooms & Suites</a>
+          <a href="#dining" class="text-sm/6 font-semibold text-gray-900 hover:text-amber-600 transition">Dining</a>
+          <a href="#wellness" class="text-sm/6 font-semibold text-gray-900 hover:text-amber-600 transition">Wellness</a>
+          <a href="#contact" class="text-sm/6 font-semibold text-gray-900 hover:text-amber-600 transition">Contact</a>
+        </div>
+        <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+          <a href="#book" class="text-sm/6 font-semibold text-gray-900 hover:text-amber-600 transition">Book Now <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </nav>
+      <!-- Mobile menu (hidden on desktop) -->
+      <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+        <div tabindex="0" class="fixed inset-0 focus:outline-none">
+          <div class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+            <div class="flex items-center justify-between">
+              <a href="#" class="-m-1.5 p-1.5">
+                <span class="sr-only">Jurmala Beach Hotel</span>
+                <span class="text-xl font-semibold text-amber-700">Jurmala Beach Hotel</span>
+              </a>
+              <button type="button" onclick="document.getElementById('mobile-menu').close()" class="-m-2.5 rounded-md p-2.5 text-gray-700">
+                <span class="sr-only">Close menu</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="size-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="mt-6 flow-root">
+              <div class="-my-6 divide-y divide-gray-200">
+                <div class="space-y-2 py-6">
+                  <a href="#rooms" class="block rounded-lg py-2 px-3 text-base font-semibold text-gray-900 hover:bg-amber-50">Rooms & Suites</a>
+                  <a href="#dining" class="block rounded-lg py-2 px-3 text-base font-semibold text-gray-900 hover:bg-amber-50">Dining</a>
+                  <a href="#wellness" class="block rounded-lg py-2 px-3 text-base font-semibold text-gray-900 hover:bg-amber-50">Wellness</a>
+                  <a href="#contact" class="block rounded-lg py-2 px-3 text-base font-semibold text-gray-900 hover:bg-amber-50">Contact</a>
+                </div>
+                <div class="py-6">
+                  <a href="#book" class="block rounded-lg py-2 px-3 text-base font-semibold text-gray-900 hover:bg-amber-50">Book Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </header>
+
+    <!-- Hero Content -->
+    <div class="relative isolate pt-24 pb-32 sm:pt-36 lg:pt-44">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col items-center text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-pretty text-gray-900 sm:text-5xl lg:text-6xl mb-4 gsap-fade">A Warm Welcome to Your Seaside Escape</h1>
+        <p class="mt-2 text-lg/8 text-gray-600 mb-6 gsap-fade" style="max-width:520px;">
+          Discover comfort and elegance on the golden shores of Jurmala Beach. Exceptional hospitality. Tranquil Baltic views. Just 20 minutes from Old Riga.
+        </p>
+        <a href="#book" class="inline-block rounded-lg bg-amber-600 px-6 py-3 text-base font-semibold text-white shadow hover:bg-amber-700 transition gsap-fade">Book Your Stay</a>
+      </div>
+      <!-- Hero Images Row -->
+      <div class="mx-auto mt-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-center gsap-fade">
+        <img
+          src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=800&q=80"
+          alt="Hotel exterior view at sunset"
+          class="w-full h-64 object-cover rounded-xl sm:w-96"
+          style="max-width:360px;"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80"
+          alt="Comfortable hotel double room"
+          class="w-full h-64 object-cover rounded-xl sm:w-96"
+          style="max-width:360px;"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=800&q=80"
+          alt="Hotel beachside"
+          class="w-full h-64 object-cover rounded-xl sm:w-96 hidden md:block"
+          style="max-width:360px;"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Section -->
+  <div id="rooms" class="bg-white py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl lg:text-center">
+        <h2 class="text-base/7 font-semibold text-amber-600 gsap-fade">Enjoy Comfort & Style</h2>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl lg:text-balance gsap-fade">
+          Tastefully Appointed Rooms & Suites
+        </p>
+        <p class="mt-6 text-lg/8 text-gray-600 gsap-fade">
+          Choose from sea-view rooms, deluxe suites, or family accommodations. Every room features premium beds, private balcony, and modern amenities. Experience restful nights just steps from the Baltic Sea.
+        </p>
+      </div>
+      <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-4xl">
+        <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2 lg:gap-y-16">
+          <div class="relative pl-16 gsap-fade">
+            <dt class="text-base/7 font-semibold text-gray-900">
+              <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-amber-500">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                  <path d="M13 16h-1v-4h-1m0-4h.01M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              Free High-Speed Wi-Fi
+            </dt>
+            <dd class="mt-2 text-base/7 text-gray-600">Stay connected throughout the hotel with complimentary fast Wi-Fi in every room and common area.</dd>
+          </div>
+          <div class="relative pl-16 gsap-fade">
+            <dt class="text-base/7 font-semibold text-gray-900">
+              <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-amber-500">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.59 7.41 12 11l-3.59-3.59" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              Spa & Wellness Centre
+            </dt>
+            <dd class="mt-2 text-base/7 text-gray-600">Relax in our wellness area with sauna, pool, and a range of spa treatments to rejuvenate your senses.</dd>
+          </div>
+          <div class="relative pl-16 gsap-fade">
+            <dt class="text-base/7 font-semibold text-gray-900">
+              <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-amber-500">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                  <path d="M8.25 6.75h7.5m-7.5 3h7.5M9 17.25l3-3 3 3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              Baltic Views & Balconies
+            </dt>
+            <dd class="mt-2 text-base/7 text-gray-600">Enjoy panoramic sights of the sea and pine forests from your own private balcony or terrace.</dd>
+          </div>
+          <div class="relative pl-16 gsap-fade">
+            <dt class="text-base/7 font-semibold text-gray-900">
+              <div class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-lg bg-amber-500">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6 text-white">
+                  <path d="M12 18.25c4.418 0 8-2.239 8-5v-4c0-2.761-3.582-5-8-5s-8 2.239-8 5v4c0 2.761 3.582 5 8 5z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 11.75v2M12 11.75v2M15 11.75v2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              In-room Dining
+            </dt>
+            <dd class="mt-2 text-base/7 text-gray-600">Order from our all-day menu and enjoy contemporary Latvian dishes in the comfort of your room.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="bg-gray-50 py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <dl class="grid grid-cols-1 gap-x-8 gap-y-16 text-center lg:grid-cols-3">
+        <div class="mx-auto flex max-w-xs flex-col gap-y-4 gsap-fade">
+          <dt class="text-base/7 text-gray-600">Rooms & Suites</dt>
+          <dd class="order-first text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl">120+</dd>
+        </div>
+        <div class="mx-auto flex max-w-xs flex-col gap-y-4 gsap-fade">
+          <dt class="text-base/7 text-gray-600">Distance to Beach</dt>
+          <dd class="order-first text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl">50 m</dd>
+        </div>
+        <div class="mx-auto flex max-w-xs flex-col gap-y-4 gsap-fade">
+          <dt class="text-base/7 text-gray-600">Guest Satisfaction</dt>
+          <dd class="order-first text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl">4.8/5</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Dining & Wellness Section -->
+  <div id="dining" class="bg-white py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl lg:text-center">
+        <h2 class="text-base/7 font-semibold text-amber-600 gsap-fade">Flavors & Relaxation</h2>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl lg:text-balance gsap-fade">
+          Dining. Bar. Wellness.
+        </p>
+        <p class="mt-6 text-lg/8 text-gray-600 gsap-fade">
+          Enjoy our restaurant’s fresh local cuisine, unwind at the cozy lobby bar, or rejuvenate in the spa & wellness area, including sauna, Turkish bath & indoor pool.
+        </p>
+      </div>
+      <div class="mx-auto mt-16 flex flex-col gap-8 sm:flex-row sm:justify-center">
+        <img
+          src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80"
+          alt="Hotel restaurant with neatly set tables"
+          class="w-full h-64 object-cover rounded-xl sm:w-1/2 gsap-fade"
+          style="max-width:420px;"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1508610048659-a06b669e4c87?w=800&q=80"
+          alt="Spa wellness pool"
+          class="w-full h-64 object-cover rounded-xl sm:w-1/2 gsap-fade"
+          style="max-width:420px;"
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <div id="contact" class="isolate bg-gray-50 px-6 py-24 sm:py-32 lg:px-8">
+    <div aria-hidden="true" class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
+      <div style="clip-path: polygon(74.1% 44.1%,100% 61.6%,97.5% 26.9%,85.5% 0.1%,80.7% 2%,72.5% 32.5%,60.2% 62.4%,52.4% 68.1%,47.5% 58.3%,45.2% 34.5%,27.5% 76.7%,0.1% 64.9%,17.9% 100%,27.6% 76.8%,76.1% 97.7%,74.1% 44.1%)" class="relative left-1/2 -z-10 aspect-[1155/678] w-[72.25rem] max-w-none -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#fde68a] to-[#fbbf24] opacity-20 sm:left-[calc(50%-40rem)] sm:w-[100.75rem]"></div>
+    </div>
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl gsap-fade">Contact & Reservations</h2>
+      <p class="mt-2 text-lg/8 text-gray-600 gsap-fade">Questions or requests? Our team is happy to help.</p>
+    </div>
+    <form action="#" method="POST" class="mx-auto mt-16 max-w-xl sm:mt-20 gsap-fade">
+      <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div>
+          <label for="first-name" class="block text-sm/6 font-semibold text-gray-900">First name</label>
+          <div class="mt-2.5">
+            <input id="first-name" type="text" name="first-name" autocomplete="given-name" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label for="last-name" class="block text-sm/6 font-semibold text-gray-900">Last name</label>
+          <div class="mt-2.5">
+            <input id="last-name" type="text" name="last-name" autocomplete="family-name" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-amber-500" />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="email" class="block text-sm/6 font-semibold text-gray-900">Email</label>
+          <div class="mt-2.5">
+            <input id="email" type="email" name="email" autocomplete="email" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-amber-500" />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="message" class="block text-sm/6 font-semibold text-gray-900">Message</label>
+          <div class="mt-2.5">
+            <textarea id="message" name="message" rows="4" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-amber-500"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10">
+        <button type="submit" class="block w-full rounded-lg bg-amber-600 px-6 py-3 text-base font-semibold text-white shadow hover:bg-amber-700 transition">Send Message</button>
+      </div>
+      <div class="mt-8 text-center text-sm text-gray-600">
+        Or call us: <a href="tel:+37100000000" class="font-semibold text-amber-600 hover:underline">+371 000 00000</a>
+        <span class="block mt-2">Jomas iea 45, Jurmala, LV-2015, Latvia</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-100 py-8">
+    <div class="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
+      <div>
+        &copy; 2024 Jurmala Beach Hotel. All rights reserved.
+      </div>
+      <div class="mt-2 sm:mt-0">
+        <a href="#privacy" class="hover:text-amber-600">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu support (template does not provide open handler, so we add this)
+    document.querySelectorAll('button[command="show-modal"][commandfor="mobile-menu"]').forEach(btn => {
+      btn.onclick = () => document.getElementById('mobile-menu').showModal();
+    });
+    // GSAP fade-in animation
+    document.addEventListener("DOMContentLoaded", function() {
+      gsap.utils.toArray('.gsap-fade').forEach(el => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 50,
+          duration: 0.9,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            toggleActions: "play none none reverse"
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
